@@ -1,0 +1,72 @@
+@keyframes tlo 
+{
+    0% {background-color: rgb(27, 27, 27);}
+    50% {background-color: rgb(69, 69, 69);}
+    100% {background-color: rgb(27, 27, 27);}
+}
+@keyframes tlo-obecny
+{
+    0% {background: linear-gradient(to left, green, limegreen);}
+    50% {background: linear-gradient(to left, limegreen, green);}
+    100% {background: linear-gradient(to left, green, limegreen);}
+}
+*
+{
+    font-family: Arial;
+    color: white;
+}
+body
+{
+    display: flexbox;
+    justify-content: center;
+    align-content: center;
+
+    animation-name: tlo;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+}
+h1
+{
+    font-size: 500%;
+    text-align: center;
+}
+table
+{
+    margin-left: auto;
+    margin-right: auto;
+}
+table th
+{
+    width: 100px;
+    height: 100px;
+    border: 1px solid gray;
+    border-collapse: collapse;
+    padding: 10px;
+    
+}
+th.puste
+{
+    border: none;
+}
+
+.obecny
+{
+    animation-name: tlo-obecny;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+}
+
+button
+{
+    margin-top: 30px;
+    width: 50px;
+    height: 100%;
+    background-color: rgb(165, 164, 164);
+    flex-direction: row;
+}
+
+button:hover
+{
+    background-color:  rgb(113, 113, 113);
+    transition: 0.4s;
+}

@@ -137,7 +137,7 @@ function mapa() {
 function status() {
   const pokoj = pokoje.find((p) => p.id === gracz.pokoj);
   const nazwa = pokoj.nazwa;
-
+  
   console.log("Status gry:");
   console.log("Aktualny pokój: " + gracz.pokoj + " " + nazwa);
   console.log("Aktualna energia: " + gracz.energia + " : " + (gracz.energia/20)*100 + " %");

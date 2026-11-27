@@ -4,13 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
-  <script src="./engine.js" defer></script>
-<script src="./app.js" defer></script>
+  <script src="./engine.js"></script>
+<script src="./app.js"></script>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <h1>Ucieczka z serwerowni</h1>
-  <p>Otwórz konsolę dewelopera (F12 → Console) i wpisz <code>pomoc()</code>.</p>
-  <p>Kod edytuj w app.js. Po zapisaniu odśwież stronę.</p>
-  <p>zmodyfikowany</p>
+
+  <table id="mapa">
+    <tr>
+      <th class="puste"></th>
+      <th id="3">Sekretariat</th>
+      <th class="puste"></th>
+      <th id="7">Wyjście</th>
+    </tr>
+    <tr>
+      <th id="1">Wejście</th>
+      <th id="2">Ochrona</th>
+      <th id="4">Magazyn</th>
+      <th id="5">Korytarz</th>
+    </tr>
+    <tr>
+      <th class="puste"></th>
+      <th id="6">Sekretariat</th>
+      <th class="puste"></th>
+      <th class="puste"></th>
+    </tr>
+  </table>
+
+    <button onclick="idz('lewo')">←</button>
+    <button onclick="idz('gora')">↑</button>
+    <button onclick="idz('prawo')">→</button>
+    <button onclick="idz('dol')">↓</button>
+
+    <input type="text" name="akcja" id="akcja">
+    <button>Potwierdź</button>
 </body>
 </html>

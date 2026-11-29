@@ -1,72 +1,172 @@
-@keyframes tlo 
-{
-    0% {background-color: rgb(27, 27, 27);}
-    50% {background-color: rgb(69, 69, 69);}
-    100% {background-color: rgb(27, 27, 27);}
+@keyframes tlo {
+    0% {background-color: #181818;}
+    50% {background-color: #272727;}
+    100% {background-color: #181818;}
 }
-@keyframes tlo-obecny
-{
-    0% {background: linear-gradient(to left, green, limegreen);}
-    50% {background: linear-gradient(to left, limegreen, green);}
-    100% {background: linear-gradient(to left, green, limegreen);}
+
+* {
+    box-sizing: border-box;
 }
-*
-{
-    font-family: Arial;
+
+body {
+    margin: 0;
+    padding: 25px;
+    animation-name: tlo;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 300%;
+}
+
+h2 {
+    color: #55c8ff;
+}
+
+.gra {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.mapa-sekcja,
+.panel,
+.dziennik {
+    
+    padding: 25px;
+    border: 1px solid #39465c;
+}
+
+#mapa {
+    border-spacing: 8px;
+    margin: 20px auto;
+}
+
+#mapa th {
+    width: 110px;
+    height: 75px;
+    background-color: rgba(255,255,255,0.2);
+    font-size: 14px;
+}
+
+#mapa .puste {
+    background: transparent;
+}
+
+#mapa .aktywny {
+    background: #666666;
+    outline: 3px solid #55c8ff;
+}
+
+#mapa .ciemny {
+    background: #171b24;
+    color: #858b96;
+}
+
+#mapa .odblokowany {
     color: white;
 }
-body
-{
-    display: flexbox;
-    justify-content: center;
-    align-content: center;
 
-    animation-name: tlo;
-    animation-duration: 10s;
-    animation-iteration-count: infinite;
-}
-h1
-{
-    font-size: 500%;
+.sterowanie {
     text-align: center;
+    margin-top: 20px;
 }
-table
-{
-    margin-left: auto;
-    margin-right: auto;
+
+.sterowanie button {
+    margin: 5px;
+    width: 55px;
+    height: 45px;
 }
-table th
-{
-    width: 100px;
-    height: 100px;
-    border: 1px solid gray;
-    border-collapse: collapse;
-    padding: 10px;
-    
-}
-th.puste
-{
+
+button {
+    background: #1d2225;
+    color: white;
     border: none;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 5px 0;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.obecny
-{
-    animation-name: tlo-obecny;
-    animation-duration: 10s;
-    animation-iteration-count: infinite;
+button:hover {
+    background: #404041;
 }
 
-button
-{
-    margin-top: 30px;
-    width: 50px;
+.panel {
+    min-width: 250px;
+}
+
+.panel button {
+    display: block;
+    width: 100%;
+}
+
+.pasek {
+    width: 100%;
+    height: 15px;
+    background: #10141c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#pasek-energii {
     height: 100%;
-    background-color: rgb(165, 164, 164);
-    flex-direction: row;
+    width: 100%;
+    background: #35d07f;
+    transition: width 0.3s;
 }
 
-button:hover
-{
-    background-color:  rgb(113, 113, 113);
-    transition: 0.4s;
+.dziennik {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+#komunikaty {
+    background: #111722;
+    padding: 15px;
+    height: 200px;
+    overflow-y: auto;
+    border-radius: 6px;
+}
+
+#komunikaty p {
+    border-bottom: 1px solid #30394a;
+    padding-bottom: 7px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    #mapa th {
+        width: 70px;
+        height: 65px;
+        font-size: 11px;
+    }
+
+    .gra {
+        gap: 20px;
+    }
+}
+
+#potwierdzAkcja {
+    width: 100px;
+}
+
+#akcja {
+    height: 30px;
+    background-color: #10141c;
+    border: none;
+
 }

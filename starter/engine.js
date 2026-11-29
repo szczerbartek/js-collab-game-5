@@ -165,3 +165,10 @@ function pomoc() {
   console.log("status() - pokazuje energię, posiadane przedmioty, stan zasilania i stan gry.");
   console.log("UWAGA: gdy energia spadnie do 0, przegrywasz.");
 }
+
+// document.getElementById("potwierdzAkcja").addEventListener("submit", function (event) {
+
+//   event.preventDefault();
+//   let polecenie = document.getElementById("akcja").value;
+
+// })

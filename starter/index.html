@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
-  <script src="./engine.js"></script>
-<script src="./app.js"></script>
+  <script src="./engine.js" defer></script>
+<script src="./app.js" defer></script>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -31,13 +31,40 @@
       <th class="puste"></th>
     </tr>
   </table>
-
-    <button onclick="idz('lewo')">←</button>
+  <div class="sterowanie">
     <button onclick="idz('gora')">↑</button>
-    <button onclick="idz('prawo')">→</button>
-    <button onclick="idz('dol')">↓</button>
-
+    <div>
+      <button onclick="idz('lewo')">←</button>
+      <button onclick="idz('dol')">↓</button>
+      <button onclick="idz('prawo')">→</button>
+    </div>
     <input type="text" name="akcja" id="akcja">
-    <button>Potwierdź</button>
+    <button id="potwierdzAkcja">Potwierdź</button>
+    </div>
+    
+    
+  <section class="panel">
+
+            <h2>Status gracza</h2>
+
+            <p>Energia: <span id="energia">20</span></p>
+
+            <div class="pasek">
+                <div id="pasek-energii"></div>
+            </div>
+
+            <p>Karta: <span id="karta">Nie</span></p>
+            <p>Bezpiecznik: <span id="bezpiecznik">Nie</span></p>
+            <p>Zasilanie: <span id="zasilanie">Wyłączone</span></p>
+            <p>Pokój: <span id="aktualny-pokoj">Wejście</span></p>
+
+            <hr>
+        </section>
+    <section class="dziennik">
+      <h2>Dziennik zdarzeń</h2>
+      <div id="komunikat">
+        
+      </div>
+    </section>
 </body>
 </html>

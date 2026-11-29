@@ -222,4 +222,94 @@ function idz(kierunek) {
 // :3 
 // RUCH - END
 
+const oryginalnyLog = console.log;
+
+console.log = function (...wiadomosci) {
+    oryginalnyLog.apply(console, wiadomosci);
+
+    const dziennik = document.getElementById("komunikaty");
+
+    if (!dziennik) return;
+
+    const komunikat = document.createElement("p");
+
+    komunikat.textContent = wiadomosci.join(" ");
+
+    dziennik.appendChild(komunikat);
+
+    dziennik.scrollTop = dziennik.scrollHeight;
+};
+
+// Odświeżanie interfejsu
+function odswiezInterfejs() {
+
+    // Energia
+    document.getElementById("energia").textContent = gracz.energia;
+
+    document.getElementById("pasek-energii").style.width =
+        Math.max(0, Math.min(100, gracz.energia / 20 * 100)) + "%";
+
+    // Przedmioty
+    document.getElementById("karta").textContent =
+        gracz.posiadakarte ? "Tak" : "Nie";
+
+    document.getElementById("bezpiecznik").textContent =
+        gracz.posiadabezpiecznik ? "Tak" : "Nie";
+
+    document.getElementById("zasilanie").textContent =
+        gracz.stanzasilania ? "Włączone" : "Wyłączone";
+
+    // Aktualny pokoj
+    const pokoj = pokoje.find(p => p.id === gracz.pokoj);
+
+    document.getElementById("aktualny-pokoj").textContent =
+        pokoj.nazwa;
+
+    // Aktualizacja mapy
+    for (const p of pokoje) {
+
+        const pole = document.getElementById("pokoj-" + p.id);
+
+        pole.classList.remove("aktywny", "ciemny", "odblokowany");
+
+        if (p.id === gracz.pokoj) {
+            pole.classList.add("aktywny");
+        }
+
+        if (!p.oswietlony) {
+            pole.classList.add("ciemny");
+        }
+
+        if (p.oswietlony) {
+            pole.classList.add("odblokowany");
+        }
+    }
+
+    // Koniec gry
+    if (gracz.koniecgry) {
+        console.log(
+            gracz.wygrana
+                ? "GRATULACJE! Udało ci się uciec!"
+                : "KONIEC GRY! Spróbuj ponownie."
+        );
+    }
+}
+
+
+// Wykonywanie akcji i aktualizacja interfejsu
+function wykonaj(akcja) {
+
+    if (gracz.koniecgry && akcja !== start) {
+        console.log("Gra jest zakończona. Rozpocznij nową grę.");
+        return;
+    }
+
+    akcja();
+
+    odswiezInterfejs();
+}
+
+
+// Uruchomienie gry
 start();
+odswiezInterfejs();

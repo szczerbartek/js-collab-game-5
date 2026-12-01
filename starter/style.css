@@ -4,6 +4,12 @@
     100% {background-color: #181818;}
 }
 
+@keyframes tlo-mapa {
+    0% {background-color: #111111;}
+    50% {background-color: #161616;}
+    100% {background-color: #111111;}
+}
+
 * {
     box-sizing: border-box;
 }
@@ -25,7 +31,8 @@ h1 {
 }
 
 h2 {
-    color: #55c8ff;
+    color: #858585;
+    text-align: center;
 }
 
 .gra {
@@ -63,11 +70,13 @@ h2 {
 
 #mapa .aktywny {
     background: #666666;
-    outline: 3px solid #55c8ff;
+    outline: 3px solid #3600fa;
 }
 
 #mapa .ciemny {
-    background: #171b24;
+    animation-name: tlo-mapa;
+    animation-duration: 0.1s;
+    animation-iteration-count: infinite;;
     color: #858b96;
 }
 
@@ -78,7 +87,7 @@ h2 {
 .sterowanie {
     text-align: center;
     margin-top: 20px;
-}
+}s
 
 .sterowanie button {
     margin: 5px;
@@ -110,40 +119,6 @@ button:hover {
     width: 100%;
 }
 
-.pasek {
-    width: 100%;
-    height: 15px;
-    background: #10141c;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#pasek-energii {
-    height: 100%;
-    width: 100%;
-    background: #35d07f;
-    transition: width 0.3s;
-}
-
-.dziennik {
-    max-width: 850px;
-    margin: 40px auto;
-}
-
-#komunikaty {
-    background: #111722;
-    padding: 15px;
-    height: 200px;
-    overflow-y: auto;
-    border-radius: 6px;
-}
-
-#komunikaty p {
-    border-bottom: 1px solid #30394a;
-    padding-bottom: 7px;
-    font-size: 14px;
-}
-
 @media (max-width: 600px) {
     body {
         padding: 10px;
@@ -168,5 +143,4 @@ button:hover {
     height: 30px;
     background-color: #10141c;
     border: none;
-
 }

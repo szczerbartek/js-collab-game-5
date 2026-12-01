@@ -1,5 +1,4 @@
 //OBIEKTY
-
 // obiekt gracza
 var gracz = {
   pokoj: 1,
@@ -90,8 +89,7 @@ function start() {
     }
   }
 
-  console.log("Ucieczka z Serwerowni v2. Początkowa energia: " + gracz.energia + "." );
-  console.log("Uzyj mapa() zeby dowiedziec sie gdzie jestes")
+  alert("Ucieczka z Serwerowni v2. Początkowa energia: " + gracz.energia + "." );
   pomoc();
 }
 
@@ -105,32 +103,8 @@ function poziomenergii() {
     gracz.energia = 0;
     gracz.wygrana = false;
     gracz.koniecgry = true;
-    console.log(
+    alert(
       "Przegrana, Skończyła ci się energia i to już koniec, zacznij gre od nowa komędą start() ");
-  }
-}
-
-
-// wyswietla mape gry z znacznikiem lokalizacji
-function mapa() {
-  if (gracz.koniecgry) {
-    console.log("Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
-    return;
-  }
-
-  console.log("[   ] [Sek] [   ] [Wyj]");
-  console.log("[Wej] [Och] [Mag] [kor]");
-  console.log("[   ] [Ser] [   ] [   ]");
-
-  console.log("Mapa pokojów:");
-  const znacznik = " <- jestes tutaj";
-
-  for (const p of pokoje) {
-    if (p.id === gracz.pokoj) {
-      console.log(p.id + ". " + p.nazwa + znacznik);
-    } else {
-      console.log(p.id + ". " + p.nazwa);
-    }
   }
 }
 
@@ -138,37 +112,22 @@ function status() {
   const pokoj = pokoje.find((p) => p.id === gracz.pokoj);
   const nazwa = pokoj.nazwa;
   
-  console.log("Status gry:");
-  console.log("Aktualny pokój: " + gracz.pokoj + " " + nazwa);
-  console.log("Aktualna energia: " + gracz.energia + " : " + (gracz.energia/20)*100 + " %");
+  alert("Status gry:");
+  alert("Aktualny pokój: " + gracz.pokoj + " " + nazwa);
+  alert("Aktualna energia: " + gracz.energia + " : " + (gracz.energia/20)*100 + " %");
 
-  console.log("Czy posiadasz kartę: " + (gracz.posiadakarte ? "tak" : "nie"));
-  console.log("Czy posiadasz bezpiecznik: " + (gracz.posiadabezpiecznik ? "tak" : "nie"));
-  console.log("Czy zasilanie działa: " + (gracz.stanzasilania ? "tak" : "nie"));
+  alert("Czy posiadasz kartę: " + (gracz.posiadakarte ? "tak" : "nie"));
+  alert("Czy posiadasz bezpiecznik: " + (gracz.posiadabezpiecznik ? "tak" : "nie"));
+  alert("Czy zasilanie działa: " + (gracz.stanzasilania ? "tak" : "nie"));
 
   if (gracz.koniecgry) {
-    console.log("Stan gry: " + (gracz.wygrana ? "Wygrana :3" : "Przegrana"));
+    alert("Stan gry: " + (gracz.wygrana ? "Wygrana :3" : "Przegrana"));
   } else {
-    console.log("Stan gry: Trwa...");
+    alert("Stan gry: Trwa...");
   }
 }
 
 
 function pomoc() {
-  console.log("start() - rozpoczyna grę od nowa i resetuje wszystkie postępy :3");
-  console.log('idz("kierunek") - przenosi cię do sąsiedniego pokoju. Kierunki: "lewo", "prawo", "gora", "dol". Każdy ruch kosztuje energię.' );
-  console.log("zbierz() - podnosi przedmiot (kartę, bezpiecznik lub baterię) leżący w pokoju.");
-  console.log("przywrocZasilanie() - wkłada bezpiecznik i włącza prąd. Działa tylko w serwerowni.");
-  console.log("Otworzdrzwi() - otwiera drzwi wyjściowe. Potrzebujesz karty i działającego zasilania, musisz stać w pokoju Wyjście; Wszystkie warunki musza zostac spełnione (karta + zasilanie).");
-  console.log("rozejrzyj() - opisuje aktualny pokój i widoczne przedmioty.");
-  console.log("mapa() - pokazuje listę pokoi i miejsce, w którym jesteś.");
-  console.log("status() - pokazuje energię, posiadane przedmioty, stan zasilania i stan gry.");
-  console.log("UWAGA: gdy energia spadnie do 0, przegrywasz.");
+  alert('start - rozpoczyna grę od nowa i resetuje wszystkie postępy\nPoruszasz się strzałkami pod mapą. Każdy ruch kosztuje energię, nie jeżeli napotykaz na ścianę.\nzbierz - podnosi przedmiot (kartę, bezpiecznik lub baterię) leżący w pokoju.\nprzywrocZasilanie - wkłada bezpiecznik i włącza prąd. Działa tylko w serwerowni.\nOtworzdrzwi - otwiera drzwi wyjściowe. Potrzebujesz karty i działającego zasilania, musisz stać w pokoju Wyjście; Wszystkie warunki musza zostac spełnione (karta + zasilanie).\nrozejrzyj - opisuje aktualny pokój i widoczne przedmioty.\nstatus - pokazuje energię, posiadane przedmioty, stan zasilania i stan gry.\nUWAGA: gdy energia spadnie do 0, przegrywasz.');
 }
-
-// document.getElementById("potwierdzAkcja").addEventListener("submit", function (event) {
-
-//   event.preventDefault();
-//   let polecenie = document.getElementById("akcja").value;
-
-// })

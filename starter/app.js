@@ -1,4 +1,12 @@
-
+const funkcje = {
+  start,
+  zbierz,
+  przywrocZasilanie,
+  Otworzdrzwi,
+  rozejrzyj,
+  status,
+  pomoc 
+};
 
 //CORE - END
 
@@ -7,22 +15,22 @@
 // Otwierania drzwi wejściowych
 function Otworzdrzwi() {
   if (gracz.koniecgry) {
-    console.log(
+    alert(
       "Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
     return;
   }
 
   if (gracz.pokoj === 7) {
     if (gracz.posiadakarte && gracz.stanzasilania) {
-      console.log("Otworzyłeś drzwii, to już koniec twojej przygody");
+      alert("Otworzyłeś drzwii, to już koniec twojej przygody");
       gracz.koniecgry = true;
       gracz.wygrana = true;
     } else {
-      console.log("Czegoś ci brakuje do otworzenia tych drzwii, jesteś pewien ze wszystko masz?");
+      alert("Czegoś ci brakuje do otworzenia tych drzwii, jesteś pewien ze wszystko masz?");
       return;
     }
   } else {
-    console.log("Co próbujesz otworzyć??, nie jesteś przy wyjściu");
+    alert("Co próbujesz otworzyć??, nie jesteś przy wyjściu");
     return;
   }
 }
@@ -31,7 +39,7 @@ function Otworzdrzwi() {
 
 function zbierz() {
   if (gracz.koniecgry) {
-    console.log("Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
+    alert("Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
     return;
   }
 
@@ -40,7 +48,7 @@ function zbierz() {
 
   //  czy przxedmiot zostal zebrany w obecnym pokoju
   if (!pokoj.oswietlony) {
-    console.log("Jest zbyt ciemno aby zebrac przedmioty");
+    alert("Jest zbyt ciemno aby zebrac przedmioty");
     return;
   }
   let zebrano = false;
@@ -53,7 +61,7 @@ function zbierz() {
       p.karta = false;
     }
 
-    console.log("Zebrano kartę.");
+    alert("Zebrano kartę.");
     zebrano = true;
   }
 
@@ -65,14 +73,14 @@ function zbierz() {
       p.bezpiecznik = false;
     }
 
-    console.log("Zebrano bezpiecznik.");
+    alert("Zebrano bezpiecznik.");
     zebrano = true;
   }
 
   // czy pokoj ma dodatkowa energie
   if (pokoj.id === 2 && pokoj.Dodatkowaenergia) {
     if (!pokoj.oswietlony) {
-      console.log("Najpierw musisz włączyć światło, żeby zebrać energię");
+      alert("Najpierw musisz włączyć światło, żeby zebrać energię");
       return;
     }
 
@@ -82,12 +90,12 @@ function zbierz() {
       p.Dodatkowaenergia = false;
     }
 
-    console.log("Zebrano 10 jednostek energii. Masz teraz: " + gracz.energia);
+    alert("Zebrano 10 jednostek energii. Masz teraz: " + gracz.energia);
     zebrano = true;
   }
 
   if (!zebrano) {
-    console.log("W tym pokoju nie ma");
+    alert("W tym pokoju nie ma");
   }
   else
   {
@@ -97,23 +105,23 @@ function zbierz() {
 // reset zasilania w budynku
 function przywrocZasilanie() {
   if (gracz.koniecgry) {
-    console.log(
+    alert(
       "Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
     return;
   }
 
   if (gracz.pokoj == 4) {
     if (gracz.stanzasilania) {
-      console.log("Zasilanie już działa");
+      alert("Zasilanie już działa");
       return;
     }
 
     if (!gracz.posiadabezpiecznik) {
-      console.log("Nie masz bezpiecznika");
+      alert("Nie masz bezpiecznika");
       return;
     }
   } else {
-    console.log("Zasilanie możesz przywrócić tylko w serwerowni");
+    alert("Zasilanie możesz przywrócić tylko w serwerowni");
     return;
   }
 
@@ -124,7 +132,7 @@ function przywrocZasilanie() {
     pokoj.oswietlony = true;
   }
 
-  console.log(
+  alert(
     "Zasilanie przywrócone. Wszystkie pokoje są oświetlone i drzwi mają energie");
 }
 
@@ -136,23 +144,25 @@ function przywrocZasilanie() {
 function rozejrzyj(nowyPokoj = gracz.pokoj) {
   const aktualny_Pokoj = pokoje.find((p) => p.id === nowyPokoj);
 
-  console.log(`Jesteś w pomieszczeniu: ${aktualny_Pokoj.nazwa}`);
+  alert(`Jesteś w pomieszczeniu: ${aktualny_Pokoj.nazwa}`);
 
   if (aktualny_Pokoj.karta) {
-    console.log("Znalazłeś kartę");
+    alert("Znalazłeś kartę");
   }
 
   if (aktualny_Pokoj.bezpiecznik) {
-    console.log("Znalazłeś bezpiecznik");
+    alert("Znalazłeś bezpiecznik");
   }
 
   if (aktualny_Pokoj.Dodatkowaenergia) {
     if (aktualny_Pokoj.oswietlony) {
-      console.log("Znalazleś pakiet energii");
+      alert("Znalazleś pakiet energii");
     } else {
-      console.log("znalazles cos, ale musisz oswietlic ten pokoj");
+      alert("znalazles cos, ale musisz oswietlic ten pokoj");
     }
   }
+
+  odswiezInterfejs();
 }
 
 //KOMUNIKATY -  END
@@ -163,14 +173,14 @@ function rozejrzyj(nowyPokoj = gracz.pokoj) {
 
 function idz(kierunek) {
   if (gracz.koniecgry) {
-    console.log("Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
+    alert("Gra skończona, nie możesz wchodzić w interakcje z grą, zacznij nową");
     return;
   }
 
   let nastepnyPokoj = gracz.pokoj;
 
   if (!["prawo", "lewo", "gora", "dol"].includes(kierunek)) {
-    console.log("Nieznany kierunek");
+    alert("Nieznany kierunek");
     return;
   }
 
@@ -204,7 +214,7 @@ function idz(kierunek) {
     nastepnyPokoj === gracz.pokoj ||
     !pokoje.some((p) => p.id === nastepnyPokoj)
   ) {
-    console.log("Napotkałeś ścianę.");
+    alert("Napotkałeś ścianę.");
     return;
   }
 
@@ -222,51 +232,11 @@ function idz(kierunek) {
 // :3 
 // RUCH - END
 
-const oryginalnyLog = console.log;
-
-console.log = function (...wiadomosci) {
-    oryginalnyLog.apply(console, wiadomosci);
-
-    const dziennik = document.getElementById("komunikaty");
-
-    if (!dziennik) return;
-
-    const komunikat = document.createElement("p");
-
-    komunikat.textContent = wiadomosci.join(" ");
-
-    dziennik.appendChild(komunikat);
-
-    dziennik.scrollTop = dziennik.scrollHeight;
-};
-
 // Odświeżanie interfejsu
 function odswiezInterfejs() {
 
-    // Energia
-    document.getElementById("energia").textContent = gracz.energia;
-
-    document.getElementById("pasek-energii").style.width =
-        Math.max(0, Math.min(100, gracz.energia / 20 * 100)) + "%";
-
-    // Przedmioty
-    document.getElementById("karta").textContent =
-        gracz.posiadakarte ? "Tak" : "Nie";
-
-    document.getElementById("bezpiecznik").textContent =
-        gracz.posiadabezpiecznik ? "Tak" : "Nie";
-
-    document.getElementById("zasilanie").textContent =
-        gracz.stanzasilania ? "Włączone" : "Wyłączone";
-
-    // Aktualny pokoj
-    const pokoj = pokoje.find(p => p.id === gracz.pokoj);
-
-    document.getElementById("aktualny-pokoj").textContent =
-        pokoj.nazwa;
-
     // Aktualizacja mapy
-    for (const p of pokoje) {
+      for (const p of pokoje) {
 
         const pole = document.getElementById("pokoj-" + p.id);
 
@@ -285,9 +255,10 @@ function odswiezInterfejs() {
         }
     }
 
+
     // Koniec gry
     if (gracz.koniecgry) {
-        console.log(
+        alert(
             gracz.wygrana
                 ? "GRATULACJE! Udało ci się uciec!"
                 : "KONIEC GRY! Spróbuj ponownie."
@@ -296,20 +267,23 @@ function odswiezInterfejs() {
 }
 
 
-// Wykonywanie akcji i aktualizacja interfejsu
-function wykonaj(akcja) {
-
-    if (gracz.koniecgry && akcja !== start) {
-        console.log("Gra jest zakończona. Rozpocznij nową grę.");
-        return;
-    }
-
-    akcja();
-
-    odswiezInterfejs();
-}
-
-
+document.getElementById("potwierdzAkcja").addEventListener("click", function(event) {
+  event.preventDefault();
+  let komenda = document.getElementById("akcja").value;
+  if(komenda == '')
+  {
+    alert("Nie można wykonać tej komendy. Powód: Pusta wartość");
+  }
+  else if(funkcje[komenda])
+  {
+    funkcje[komenda]();
+  }
+  else
+  {
+    alert("Nie można wykonać tej komendy. Powód: Taka komenda nie istnieje");
+  }
+  document.getElementById("akcja").value = '';
+});
 // Uruchomienie gry
 start();
 odswiezInterfejs();
